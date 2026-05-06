@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>입시 대박 충곽 31기! 전국 대학 입학처 링크모음</title>
+    <style>
+        body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background-color: #f4f7f6; padding: 20px; margin: 0; }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 20px; }
+        
+        /* 검색창 & 지역 선택기 레이아웃 */
+        .search-container { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; position: sticky; top: 20px; z-index: 100; flex-wrap: wrap; }
+        
+        #regionSelect { padding: 15px 20px; font-size: 16px; border: 2px solid #bdc3c7; border-radius: 30px; outline: none; background-color: white; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s; }
+        #regionSelect:focus { border-color: #3498db; box-shadow: 0 6px 12px rgba(52, 152, 219, 0.2); }
+        
+        #searchInput { width: 60%; max-width: 500px; padding: 15px 25px; font-size: 16px; border: 2px solid #bdc3c7; border-radius: 30px; outline: none; transition: all 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        #searchInput:focus { border-color: #3498db; box-shadow: 0 6px 12px rgba(52, 152, 219, 0.2); }
+        
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 25px 20px; text-align: center; transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; border-top: 4px solid transparent; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); border-top: 4px solid #3498db; }
+        
+        .logo-container { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; border-radius: 50%; background-color: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); overflow: hidden; }
+        .logo { max-width: 70%; max-height: 70%; object-fit: contain; }
+        .uni-name { font-size: 1.2em; font-weight: 700; margin-bottom: 8px; color: #333; }
+        .location { font-size: 0.9em; color: #7f8c8d; margin-bottom: 20px; background-color: #ecf0f1; padding: 4px 12px; border-radius: 15px; }
+        .btn { margin-top: auto; display: inline-block; padding: 10px 20px; background-color: #3498db; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; width: 80%; transition: background-color 0.2s; box-sizing: border-box; }
+        .btn:hover { background-color: #2980b9; }
+        
+        .no-results { text-align: center; grid-column: 1 / -1; color: #7f8c8d; font-size: 1.2em; padding: 40px; }
+        .count-info { text-align: center; color: #7f8c8d; margin-bottom: 20px; font-size: 0.95em; }
+        .special-uni { background-color: #fdfbf7; }
+        .special-uni .uni-name { color: #d35400; }
+        
+        /* 모바일 대응 */
+        @media (max-width: 600px) {
+            #searchInput { width: 100%; }
+            #regionSelect { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <h1>🎓 입시 대박 충곽 31기! 전국 대학 입학처 링크모음</h1>
+    
+    <div class="search-container">
+        <select id="regionSelect">
+            <option value="all">📍 전국 전체</option>
+            <option value="서울">서울</option>
+            <option value="경기">경기</option>
+            <option value="인천">인천</option>
+            <option value="강원">강원</option>
+            <option value="대전">대전</option>
+            <option value="세종">세종</option>
+            <option value="충북">충북</option>
+            <option value="충남">충남</option>
+            <option value="광주">광주</option>
+            <option value="전북">전북</option>
+            <option value="전남">전남</option>
+            <option value="대구">대구</option>
+            <option value="경북">경북</option>
+            <option value="경남">경남</option>
+            <option value="부산">부산</option>
+            <option value="울산">울산</option>
+            <option value="제주">제주</option>
+        </select>
+
+        <input type="text" id="searchInput" placeholder="🔍 찾으시는 대학 이름(예: KAIST) 입력...">
+    </div>
+    
+    <div class="count-info" id="countInfo">총 117개의 대학이 있습니다.</div>
+
+    <div class="grid-container" id="cardContainer">
+        </div>
+
+    <script>
+        const uniData = [{"name": "DGIST", "loc": "대구", "url": "https://admission.dgist.ac.kr", "domain": "dgist.ac.kr"}, {"name": "GIST", "loc": "광주", "url": "https://admission.gist.ac.kr", "domain": "gist.ac.kr"}, {"name": "KAIST", "loc": "대전", "url": "https://admission.kaist.ac.kr", "domain": "kaist.ac.kr"}, {"name": "POSTECH", "loc": "경북", "url": "https://adm-u.postech.ac.kr/", "domain": "postech.ac.kr"}, {"name": "UNIST", "loc": "울산", "url": "https://adm-u.unist.ac.kr/admission/index.do", "domain": "unist.ac.kr"}, {"name": "가야대학교", "loc": "경남", "url": "https://ipsi.kaya.ac.kr", "domain": "kaya.ac.kr"}, {"name": "가천대학교", "loc": "경기", "url": "https://admission.gachon.ac.kr", "domain": "gachon.ac.kr"}, {"name": "가톨릭관동대학교", "loc": "강원", "url": "https://www.cku.ac.kr/iphak/index.do", "domain": "cku.ac.kr"}, {"name": "가톨릭대학교", "loc": "서울", "url": "https://ipsi.catholic.ac.kr", "domain": "catholic.ac.kr"}, {"name": "강남대학교", "loc": "경기", "url": "https://www.kangnam.ac.kr/kangnam/1026/subview.do", "domain": "kangnam.ac.kr"}, {"name": "강릉원주대학교", "loc": "강원", "url": "https://iphak.gwnu.ac.kr/sites/iphak/index.do", "domain": "gwnu.ac.kr"}, {"name": "강원대학교", "loc": "강원", "url": "https://admission.kangwon.ac.kr", "domain": "kangwon.ac.kr"}, {"name": "건국대학교", "loc": "서울", "url": "https://enter.konkuk.ac.kr/main.do", "domain": "konkuk.ac.kr"}, {"name": "건양대학교", "loc": "충남", "url": "https://ipsi.konyang.ac.kr", "domain": "konyang.ac.kr"}, {"name": "경기대학교", "loc": "경기", "url": "https://enter.kyonggi.ac.kr/index.do", "domain": "kyonggi.ac.kr"}, {"name": "경남대학교", "loc": "경남", "url": "https://ipsi.kyungnam.ac.kr", "domain": "kyungnam.ac.kr"}, {"name": "경북대학교", "loc": "경북", "url": "https://ipsi1.knu.ac.kr", "domain": "knu.ac.kr"}, {"name": "경상국립대학교", "loc": "경남", "url": "https://www.gnu.ac.kr/new/main.do", "domain": "gnu.ac.kr"}, {"name": "경성대학교", "loc": "부산", "url": "https://ipsi.ks.ac.kr", "domain": "ks.ac.kr"}, {"name": "경희대학교", "loc": "서울", "url": "https://iphak.khu.ac.kr", "domain": "khu.ac.kr"}, {"name": "계명대학교", "loc": "경북", "url": "https://www.gokmu.ac.kr", "domain": "gokmu.ac.kr"}, {"name": "고려대학교", "loc": "서울", "url": "https://oku.korea.ac.kr", "domain": "korea.ac.kr"}, {"name": "고신대학교", "loc": "부산", "url": "https://dream.kosin.ac.kr", "domain": "kosin.ac.kr"}, {"name": "공주대학교", "loc": "충남", "url": "https://ipsi.kongju.ac.kr", "domain": "kongju.ac.kr"}, {"name": "광운대학교", "loc": "서울", "url": "https://iphak.kw.ac.kr/main.php", "domain": "kw.ac.kr"}, {"name": "광주대학교", "loc": "광주", "url": "https://iphak.gwangju.ac.kr", "domain": "gwangju.ac.kr"}, {"name": "광주여자대학교", "loc": "광주", "url": "https://ipsi.kwu.ac.kr", "domain": "kwu.ac.kr"}, {"name": "국립경국대", "loc": "경북", "url": "https://www.gknu.ac.kr/main/html.do?menu_idx=2", "domain": "gknu.ac.kr"}, {"name": "국민대학교", "loc": "서울", "url": "https://admission.kookmin.ac.kr", "domain": "kookmin.ac.kr"}, {"name": "금오공과대학교", "loc": "경북", "url": "https://www.kumoh.ac.kr/ipsi/index.do", "domain": "kumoh.ac.kr"}, {"name": "나사렛대학교", "loc": "충남", "url": "https://ipsi.kornu.ac.kr/sites/ipsi/index.do", "domain": "kornu.ac.kr"}, {"name": "남서울대학교", "loc": "충남", "url": "https://consult.mncapro.co.kr/solution/nsuipsi", "domain": "mncapro.co.kr"}, {"name": "단국대학교", "loc": "경기", "url": "https://ipsi.dankook.ac.kr/intro.html", "domain": "dankook.ac.kr"}, {"name": "대구가톨릭대학교", "loc": "경북", "url": "https://ibsi.cu.ac.kr", "domain": "cu.ac.kr"}, {"name": "대구대학교", "loc": "경북", "url": "https://ipsi.daegu.ac.kr", "domain": "daegu.ac.kr"}, {"name": "대진대학교", "loc": "경기", "url": "https://admission.daejin.ac.kr/main.do", "domain": "daejin.ac.kr"}, {"name": "덕성여자대학교", "loc": "서울", "url": "https://www.duksung.ac.kr/iphak/main.do", "domain": "duksung.ac.kr"}, {"name": "동국대학교", "loc": "서울", "url": "https://ipsi.dongguk.edu", "domain": "dongguk.edu"}, {"name": "동덕여자대학교", "loc": "서울", "url": "https://ipsi.dongduk.ac.kr", "domain": "dongduk.ac.kr"}, {"name": "동서대학교", "loc": "경남", "url": "https://ipsi.dongseo.ac.kr", "domain": "dongseo.ac.kr"}, {"name": "동신대학교", "loc": "전남", "url": "https://www.dsu.ac.kr/dsu/1001/subview.do", "domain": "dsu.ac.kr"}, {"name": "동아대학교", "loc": "부산", "url": "https://ent.donga.ac.kr", "domain": "donga.ac.kr"}, {"name": "동의대학교", "loc": "부산", "url": "https://www.deu.ac.kr/Admissions/index.htm", "domain": "deu.ac.kr"}, {"name": "명지대학교", "loc": "서울", "url": "https://iphak.mju.ac.kr", "domain": "mju.ac.kr"}, {"name": "목원대학교", "loc": "대전", "url": "https://enter.mokwon.ac.kr", "domain": "mokwon.ac.kr"}, {"name": "목포대학교", "loc": "전남", "url": "https://ipsi.mokpo.ac.kr", "domain": "mokpo.ac.kr"}, {"name": "배재대학교", "loc": "대전", "url": "https://enter.pcu.ac.kr", "domain": "pcu.ac.kr"}, {"name": "백석대학교", "loc": "충남", "url": "https://ipsi.bu.ac.kr", "domain": "bu.ac.kr"}, {"name": "부경대학교", "loc": "부산", "url": "https://iphak.pknu.ac.kr", "domain": "pknu.ac.kr"}, {"name": "부산대학교", "loc": "부산", "url": "https://go.pusan.ac.kr", "domain": "pusan.ac.kr"}, {"name": "부산외국어대학교", "loc": "부산", "url": "https://enter.bufs.ac.kr", "domain": "bufs.ac.kr"}, {"name": "삼육대학교", "loc": "서울", "url": "https://ipsi.syu.ac.kr", "domain": "syu.ac.kr"}, {"name": "상명대학교", "loc": "서울", "url": "https://admission.smu.ac.kr", "domain": "smu.ac.kr"}, {"name": "상지대학교", "loc": "강원", "url": "https://www.sangji.ac.kr/go/index.do;jsessionid=EB2769EA6B21FF1B618E3AF13FAF0090", "domain": "sangji.ac.kr"}, {"name": "서강대학교", "loc": "서울", "url": "https://admission.sogang.ac.kr/enter/html/main/index.asp", "domain": "sogang.ac.kr"}, {"name": "서경대학교", "loc": "서울", "url": "https://go.skuniv.ac.kr", "domain": "skuniv.ac.kr"}, {"name": "서울과학기술대학교", "loc": "서울", "url": "https://admission.seoultech.ac.kr", "domain": "seoultech.ac.kr"}, {"name": "서울대학교", "loc": "서울", "url": "https://admission.snu.ac.kr", "domain": "snu.ac.kr"}, {"name": "서울시립대학교", "loc": "서울", "url": "https://admission.uos.ac.kr", "domain": "uos.ac.kr"}, {"name": "서울여자대학교", "loc": "서울", "url": "https://admission.swu.ac.kr", "domain": "swu.ac.kr"}, {"name": "서원대학교", "loc": "충북", "url": "https://www.seowon.ac.kr/iphak/index.do", "domain": "seowon.ac.kr"}, {"name": "성결대학교", "loc": "경기", "url": "https://ipsi.sungkyul.ac.kr", "domain": "sungkyul.ac.kr"}, {"name": "성균관대학교", "loc": "서울", "url": "https://admission.skku.edu", "domain": "skku.edu"}, {"name": "성신여자대학교", "loc": "서울", "url": "https://admission.sungshin.ac.kr", "domain": "sungshin.ac.kr"}, {"name": "세종대학교", "loc": "서울", "url": "https://ipsi.sejong.ac.kr", "domain": "sejong.ac.kr"}, {"name": "세한대학교", "loc": "전남", "url": "https://www.sehan.ac.kr/sehan/1004/subview.do", "domain": "sehan.ac.kr"}, {"name": "수원대학교", "loc": "경기", "url": "https://www.suwon.ac.kr/index.html#none", "domain": "suwon.ac.kr"}, {"name": "숙명여자대학교", "loc": "서울", "url": "https://admission.sookmyung.ac.kr/admission/html/main/main.asp", "domain": "sookmyung.ac.kr"}, {"name": "순천대학교", "loc": "전남", "url": "https://www.scnu.ac.kr/iphak/main.do", "domain": "scnu.ac.kr"}, {"name": "순천향대학교", "loc": "충남", "url": "https://ipsi.sch.ac.kr", "domain": "sch.ac.kr"}, {"name": "숭실대학교", "loc": "서울", "url": "https://iphak.ssu.ac.kr", "domain": "ssu.ac.kr"}, {"name": "신라대학교", "loc": "경남", "url": "https://ipsi.silla.ac.kr", "domain": "silla.ac.kr"}, {"name": "아주대학교", "loc": "경기", "url": "https://www.iajou.ac.kr", "domain": "iajou.ac.kr"}, {"name": "연세대학교", "loc": "서울", "url": "https://admission.yonsei.ac.kr", "domain": "yonsei.ac.kr"}, {"name": "연세대학교(미래)", "loc": "강원", "url": "https://mirae.yonsei.ac.kr/wj/2349/subview.do", "domain": "yonsei.ac.kr"}, {"name": "영남대학교", "loc": "경북", "url": "https://enter.yu.ac.kr", "domain": "yu.ac.kr"}, {"name": "영산대학교", "loc": "경남", "url": "https://www.ysu.ac.kr/ysu/1010/subview.do", "domain": "ysu.ac.kr"}, {"name": "용인대학교", "loc": "경기", "url": "https://ipsi.yongin.ac.kr/index.do", "domain": "yongin.ac.kr"}, {"name": "우석대학교", "loc": "전북", "url": "https://enter.woosuk.ac.kr", "domain": "woosuk.ac.kr"}, {"name": "우송대학교", "loc": "대전", "url": "https://ent.wsu.ac.kr", "domain": "wsu.ac.kr"}, {"name": "울산대학교", "loc": "울산", "url": "https://iphak.ulsan.ac.kr", "domain": "ulsan.ac.kr"}, {"name": "원광대학교", "loc": "전북", "url": "https://ipsi.wku.ac.kr", "domain": "wku.ac.kr"}, {"name": "이화여자대학교", "loc": "서울", "url": "https://admission.ewha.ac.kr", "domain": "ewha.ac.kr"}, {"name": "인제대학교", "loc": "경남", "url": "https://iphak.inje.ac.kr", "domain": "inje.ac.kr"}, {"name": "인천대학교", "loc": "인천", "url": "https://admission.inu.ac.kr/main.do", "domain": "inu.ac.kr"}, {"name": "인하대학교", "loc": "인천", "url": "https://admission.inha.ac.kr", "domain": "inha.ac.kr"}, {"name": "전남대학교", "loc": "전남", "url": "https://admission.jnu.ac.kr", "domain": "jnu.ac.kr"}, {"name": "전북대학교", "loc": "전북", "url": "https://enter.jbnu.ac.kr", "domain": "jbnu.ac.kr"}, {"name": "전주대학교", "loc": "전북", "url": "https://iphak.jj.ac.kr", "domain": "jj.ac.kr"}, {"name": "제주국제대학교", "loc": "제주", "url": "https://apply.jeju.ac.kr", "domain": "jeju.ac.kr"}, {"name": "제주대학교", "loc": "제주", "url": "https://ibsi.jejunu.ac.kr", "domain": "jejunu.ac.kr"}, {"name": "조선대학교", "loc": "광주", "url": "https://i.chosun.ac.kr/intro", "domain": "chosun.ac.kr"}, {"name": "중앙대학교", "loc": "서울", "url": "https://admission.cau.ac.kr/main.do", "domain": "cau.ac.kr"}, {"name": "차의과학대학교", "loc": "경기", "url": "https://admission.cha.ac.kr", "domain": "cha.ac.kr"}, {"name": "창원대학교", "loc": "경남", "url": "https://www.changwon.ac.kr/ipsi/main.do", "domain": "changwon.ac.kr"}, {"name": "청주대학교", "loc": "충북", "url": "https://www.cju.ac.kr/ipsi/index.do", "domain": "cju.ac.kr"}, {"name": "추계예술대학교", "loc": "서울", "url": "https://enter.chugye.ac.kr/main.do", "domain": "chugye.ac.kr"}, {"name": "충남대학교", "loc": "충남", "url": "https://ipsi.cnu.ac.kr", "domain": "cnu.ac.kr"}, {"name": "충북대학교", "loc": "충북", "url": "https://ipsi.chungbuk.ac.kr", "domain": "chungbuk.ac.kr"}, {"name": "켄텍", "loc": "전남", "url": "https://kentech.ac.kr/admission/", "domain": "kentech.ac.kr"}, {"name": "평택대학교", "loc": "경기", "url": "https://entrance.ptu.ac.kr", "domain": "ptu.ac.kr"}, {"name": "한국기술교육대학교", "loc": "충남", "url": "https://www.koreatech.ac.kr/index.es?sid=a4", "domain": "koreatech.ac.kr"}, {"name": "한국외국어대학교", "loc": "서울", "url": "https://adms.hufs.ac.kr/index.do", "domain": "hufs.ac.kr"}, {"name": "한국체육대학교", "loc": "서울", "url": "https://www.knsu.ac.kr/ipsi/index.do", "domain": "knsu.ac.kr"}, {"name": "한국항공대학교", "loc": "경기", "url": "https://ibhak.kau.ac.kr", "domain": "kau.ac.kr"}, {"name": "한국해양대학교", "loc": "경남", "url": "https://www.kmou.ac.kr/ipsi/", "domain": "kmou.ac.kr"}, {"name": "한남대학교", "loc": "대전", "url": "https://ibsi.hannam.ac.kr", "domain": "hannam.ac.kr"}, {"name": "한동대학교", "loc": "경남", "url": "https://www.handong.edu/kor/admission", "domain": "handong.edu"}, {"name": "한림대학교", "loc": "강원", "url": "https://admission.hallym.ac.kr/admission/index.do", "domain": "hallym.ac.kr"}, {"name": "한밭대학교", "loc": "대전", "url": "https://www.hanbat.ac.kr/admission/", "domain": "hanbat.ac.kr"}, {"name": "한성대학교", "loc": "서울", "url": "https://enter.hansung.ac.kr", "domain": "hansung.ac.kr"}, {"name": "한신대학교", "loc": "경기", "url": "https://ent.hs.ac.kr", "domain": "hs.ac.kr"}, {"name": "한양대학교", "loc": "서울", "url": "https://go.hanyang.ac.kr", "domain": "hanyang.ac.kr"}, {"name": "한양대학교(ERICA)", "loc": "경기", "url": "https://go.hanyang.ac.kr", "domain": "hanyang.ac.kr"}, {"name": "협성대학교", "loc": "경기", "url": "https://iphak.uhs.ac.kr/jungsi/mojip.do", "domain": "uhs.ac.kr"}, {"name": "호남대학교", "loc": "광주", "url": "https://enter.honam.ac.kr", "domain": "honam.ac.kr"}, {"name": "호서대학교", "loc": "충남", "url": "https://ipsi.hoseo.ac.kr", "domain": "hoseo.ac.kr"}, {"name": "홍익대학교", "loc": "서울", "url": "https://admission.hongik.ac.kr/main", "domain": "hongik.ac.kr"}];
+        
+        const specialUnis = ["KAIST", "DGIST", "UNIST", "GIST", "켄텍"];
+
+        const container = document.getElementById('cardContainer');
+        const searchInput = document.getElementById('searchInput');
+        const regionSelect = document.getElementById('regionSelect');
+        const countInfo = document.getElementById('countInfo');
+
+        function renderCards(data) {
+            container.innerHTML = '';
+            countInfo.innerText = `총 ${data.length}개의 대학이 검색되었습니다.`;
+
+            if (data.length === 0) {
+                container.innerHTML = '<div class="no-results">검색 결과가 없습니다. 조건이나 이름을 다시 확인해보세요. 😢</div>';
+                return;
+            }
+
+            data.forEach(uni => {
+                const logoUrl = "https://logo.clearbit.com/" + uni.domain;
+                const fallbackImg = "https://cdn-icons-png.flaticon.com/512/8074/8074804.png";
+                
+                const card = document.createElement('div');
+                card.className = specialUnis.includes(uni.name) ? 'card special-uni' : 'card';
+                
+                card.innerHTML = `
+                    <div class="logo-container">
+                        <img src="${logoUrl}" alt="${uni.name} 로고" class="logo" onerror="this.onerror=null; this.src='${fallbackImg}';">
+                    </div>
+                    <div class="uni-name">${uni.name}</div>
+                    <div class="location">📍 ${uni.loc}</div>
+                    <a href="${uni.url}" target="_blank" class="btn">입학처 바로가기</a>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 초기 화면 렌더링
+        renderCards(uniData);
+
+        // 필터링 메인 함수 (지역 + 이름 조합)
+        function filterData() {
+            const searchTerm = searchInput.value.trim().toLowerCase().replace(/\s+/g, '');
+            const selectedRegion = regionSelect.value;
+
+            const filtered = uniData.filter(uni => {
+                // 이름 일치 여부
+                const matchName = uni.name.toLowerCase().replace(/\s+/g, '').includes(searchTerm);
+                // 지역 일치 여부 ('all' 이면 무조건 통과)
+                const matchRegion = selectedRegion === 'all' || uni.loc === selectedRegion;
+                
+                return matchName && matchRegion;
+            });
+            renderCards(filtered);
+        }
+
+        // 검색어나 지역을 바꿀 때마다 자동으로 필터링 실행
+        searchInput.addEventListener('input', filterData);
+        regionSelect.addEventListener('change', filterData);
+    </script>
+</body>
+</html>
